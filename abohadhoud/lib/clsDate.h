@@ -105,7 +105,7 @@ public:
     return Date;
   }
 
-  string ToString() const {
+  string DateToString() {
     return to_string(this->_Day) + "/" + to_string(this->_Month) + "/" +
            to_string(this->_Year);
   }
