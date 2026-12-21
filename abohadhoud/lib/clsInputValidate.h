@@ -26,7 +26,7 @@ public:
   ReadIntNumber(string ErrorMessage = "Invaild Number Enter Again: ") {
 
     int Number = 0;
-    cout << "Please Enter a Number: ";
+    //  cout << "Please Enter a Number: ";
     cin >> Number;
     while (!cin) {
       cin.clear();
@@ -63,7 +63,7 @@ public:
   ReadDblNumber(string ErrorMessage = "Invaild Number Enter Again: ") {
 
     double Number = 0;
-    cout << "Please Enter a double Number: ";
+    // cout << "Please Enter a double Number: ";
     cin >> Number;
     while (!cin) {
       cin.clear();
