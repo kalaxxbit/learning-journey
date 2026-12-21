@@ -46,8 +46,8 @@ enum enMainMenuePermissions {
   pTranactions = 32,
   pManageUsers = 64
 };
-const string ClientsFileName = "abohadhoud/lib/Clients.txt";
-const string UsersFileName = "abohadhoud/lib/Users.txt";
+const string ClientsFileName = "abohadhoud/projects/CLI_Bank/Clients.txt";
+const string UsersFileName = "abohadhoud/projects/CLI_Bank/Users.txt";
 stUser CurrentUser;
 void ShowMainMenue();
 void ShowTransactionsMenue();

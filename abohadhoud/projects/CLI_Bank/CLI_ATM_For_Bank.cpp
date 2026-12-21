@@ -1,4 +1,4 @@
-#include "../../../lib/MySmallLibrary.h"
+#include "../../lib/MySmallLibrary.h"
 #include <cctype>
 #include <cstdlib>
 #include <iomanip>
@@ -22,9 +22,9 @@ struct sClient {
   double AccountBalance;
   bool MarkForDelete = false;
 };
-const string ClientsFileName = "../../../lib/Clients.txt";
+const string ClientsFileName = "abohadhoud/projects/CLI_Bank/Clients.txt";
 sClient CurrentClint;
-void Login() ;
+void Login();
 void ShowMainMenue();
 void ClearScreen() { system("clear"); }
 vector<string> SplitString(string S1, string Delim) {
@@ -198,25 +198,16 @@ bool PerfromQuickWithDrawOption(short Choice) {
 
   case 8:
     return WithDrawFromClient(1000);
-    
-  
   }
   GoBackToMainMenue();
   return false;
 }
 
-
-
-
 bool PerfromNormalWithdrawOption(short Amount) {
-    return WithDrawFromClient(Amount);
-
-
+  return WithDrawFromClient(Amount);
 }
 bool PerfromDepositOption(short Amount) {
-    return WithDrawFromClient(Amount*-1);
-
-
+  return WithDrawFromClient(Amount * -1);
 }
 
 void ShowCheckBalanceScreen() {
@@ -228,7 +219,7 @@ void ShowCheckBalanceScreen() {
 
   PauseSystem();
 }
- 
+
 short ReadDepositOption() {
   cout << "Please Enter Positive Amount To Deposit: ";
   short Choice = 0;
@@ -236,19 +227,18 @@ short ReadDepositOption() {
   return Choice;
 }
 
-
 short ReadNormalWithdrawOption() {
   short Choice = 0;
-  do{
-  cout << " Enter An Amount multiple of 5s: ";
-  
-  cin >> Choice;
-  }while(Choice %5!=0);
+  do {
+    cout << " Enter An Amount multiple of 5s: ";
+
+    cin >> Choice;
+  } while (Choice % 5 != 0);
   return Choice;
 }
-void ShowDepositScreen (){
-	
-	string line = "======================";
+void ShowDepositScreen() {
+
+  string line = "======================";
   cout << setw(4) << line << endl;
   cout << setw(4) << "\tDeposit Screen " << endl;
   cout << setw(4) << line << endl;
@@ -261,10 +251,6 @@ void ShowDepositScreen (){
   }
   PauseSystem();
 }
-
-
-
-
 
 void NormalWithDrawScreen() {
   string line = "======================";
@@ -301,33 +287,31 @@ void ShowQuickWithDrawScreen() {
   PauseSystem();
 }
 void PerfromMainMenueOption(eMainMenue MainMenueOption) {
-  
-  
+
   switch (MainMenueOption) {
   case enQuickWithDraw:
     ClearScreen();
     ShowQuickWithDrawScreen();
     GoBackToMainMenue();
     break;
-    
-    
-    case enNormalWithDraw:
+
+  case enNormalWithDraw:
     ClearScreen();
     NormalWithDrawScreen();
     GoBackToMainMenue();
     break;
-    case enDeposit:
+  case enDeposit:
     ClearScreen();
     ShowDepositScreen();
     GoBackToMainMenue();
     break;
-    
-    case enCheckBalance:
+
+  case enCheckBalance:
     ClearScreen();
     ShowCheckBalanceScreen();
     GoBackToMainMenue();
     break;
-    case enLogout:
+  case enLogout:
     ClearScreen();
     Login();
     GoBackToMainMenue();
