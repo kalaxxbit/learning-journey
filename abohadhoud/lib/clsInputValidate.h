@@ -1,8 +1,18 @@
+#pragma once
 #include "clsDate.h"
 #include <iostream>
+#include <limits>
 #include <string>
 class clsInputValidate {
 public:
+  static bool IsNumberBetween(short Number, short From, short To) {
+    return (Number >= From && Number <= To);
+  }
+
+  static bool IsNumberBetween(float Number, float From, float To) {
+    return (Number >= From && Number <= To);
+  }
+
   static bool IsNumberBetween(int Number, int From, int To) {
     return (Number >= From && Number <= To);
   }
@@ -27,35 +37,26 @@ public:
 
     int Number = 0;
     //  cout << "Please Enter a Number: ";
-    cin >> Number;
-    while (!cin) {
+    // cin >> Number;
+    while (!(cin >> Number)) {
       cin.clear();
-      cin.ignore();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
       cout << ErrorMessage;
-      cin >> Number;
     }
     return Number;
   }
 
   static int ReadintNumberBetween(
-      string ErrorMessage = "Number is not within range , enter again: ",
-      int From = 0, int To = 1) {
+      int From, int To,
+      string ErrorMessage = "Number is not within range , enter again: ") {
 
-    int Number = 0;
-    cout << "Please Enter a Number Between " << From << " and " << To << " : ";
-    cin >> Number;
+    int Number = ReadIntNumber();
 
-    while (!cin || !IsNumberBetween(Number, From, To)) {
-      if (!cin) {
-        cin.clear();
-        cin.ignore();
-        cout << "Invaild Number Enter Again: ";
-        cin >> Number;
-      } else if (!IsNumberBetween(Number, From, To)) {
-        cout << ErrorMessage;
-        cin >> Number;
-      }
+    while (!IsNumberBetween(Number, From, To)) {
+      cout << ErrorMessage;
+      Number = ReadIntNumber();
     }
+
     return Number;
   }
 
@@ -63,39 +64,29 @@ public:
   ReadDblNumber(string ErrorMessage = "Invaild Number Enter Again: ") {
 
     double Number = 0;
-    // cout << "Please Enter a double Number: ";
-    cin >> Number;
-    while (!cin) {
+    //  cout << "Please Enter a Number: ";
+    // cin >> Number;
+    while (!(cin >> Number)) {
       cin.clear();
-      cin.ignore();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
       cout << ErrorMessage;
-      cin >> Number;
     }
     return Number;
   }
 
   static double ReadDblNumberBetween(
-      string ErrorMessage = "Number is not within range , enter again: ",
-      double From = 0, double To = 1) {
+      double From, double To,
+      string ErrorMessage = "Number is not within range , enter again: ") {
 
-    double Number = 0;
-    cout << "Please Enter a double Number Between " << From << " and " << To
-         << " : ";
-    cin >> Number;
+    double Number = ReadIntNumber();
 
-    while (!cin || !IsNumberBetween(Number, From, To)) {
-      if (!cin) {
-        cin.clear();
-        cin.ignore();
-        cout << "Invaild Number Enter Again: ";
-        cin >> Number;
-      } else if (!IsNumberBetween(Number, From, To)) {
-        cout << ErrorMessage;
-        cin >> Number;
-      }
+    while (!IsNumberBetween(Number, From, To)) {
+      cout << ErrorMessage;
+      Number = ReadIntNumber();
     }
+
     return Number;
   }
 
-  static bool IsValidDate(clsDate Date) { return clsDate::IsValidDate(Date); }
+  static bool IsValideDate(clsDate Date) { return clsDate::IsValidDate(Date); }
 };

@@ -9,16 +9,14 @@ int main() {
   Number = clsInputValidate::ReadIntNumber();
   cout << "Number Value Is : " << Number << endl;
 
-  Number = clsInputValidate::ReadintNumberBetween(
-      "Number is not within range , enter again: ", 1, 10);
+  Number = clsInputValidate::ReadintNumberBetween(1, 10);
   cout << "Number Value Is : " << Number << endl;
 
   double dblNumber = 0.0;
   dblNumber = clsInputValidate::ReadDblNumber();
   cout << "Number Value Is : " << dblNumber << endl;
 
-  Number = clsInputValidate::ReadDblNumberBetween(
-      "Number is not within range , enter again: ", 1.5, 10.5);
+  Number = clsInputValidate::ReadDblNumberBetween(1.5, 10.5);
   cout << "Number Value Is : " << dblNumber << endl;
 
   if (clsInputValidate::IsDateBetwen(clsDate(), clsDate(25, 2026),
@@ -32,7 +30,7 @@ int main() {
          << clsDate(365, 2026).DateToString() << endl;
   }
   clsDate Date;
-  if (clsInputValidate::IsValidDate(Date)) {
+  if (clsInputValidate::IsValideDate(Date)) {
     cout << "Yes , Date " << Date.DateToString() << " Is a Valid Date" << endl;
   } else {
     cout << "No , Date " << Date.DateToString() << " Is a Valid Date" << endl;
