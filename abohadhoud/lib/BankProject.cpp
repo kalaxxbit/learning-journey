@@ -801,17 +801,17 @@ bool CheckAccessPermission(enMainMenuePermissions Permission) {
 }
 void GoBackToMainMenue() {
   cout << "\n\nPress any key to go back to Main Menue...";
-  system("pause>0");
+  system("read -n 1 -s -r");
   ShowMainMenue();
 }
 void GoBackToTransactionsMenue() {
   cout << "\n\nPress any key to go back to Transactions  Menue... ";
-  system("pause>0");
+  system("read -n 1 -s -r");
   ShowTransactionsMenue();
 }
 void GoBackToManageUsersMenue() {
   cout << "\n\nPress any key to go back to Transactions  Menue... ";
-  system("pause>0");
+  system("read -n 1 -s -r");
   ShowManageUsersMenue();
 }
 short ReadTransactionsMenueOption() {
@@ -1008,6 +1008,7 @@ void Login() {
     cout << "\n---------------------------------\n";
     cout << "\tLogin Screen";
     cout << "\n---------------------------------\n";
+
     if (LoginFaild) {
       cout << "Invlaid Username/Password!\n";
     }
@@ -1021,6 +1022,6 @@ void Login() {
 }
 int main() {
   Login();
-  system("pause>0");
+  system("read -n 1 -s -r");
   return 0;
 }
