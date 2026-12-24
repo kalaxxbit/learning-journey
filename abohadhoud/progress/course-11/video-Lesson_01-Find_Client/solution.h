@@ -45,7 +45,9 @@ private:
     vector<clsBankClient> vClients;
 
     fstream MyFile;
-    MyFile.open("Clients.txt", ios::in); // read Mode
+    MyFile.open(
+        "abohadhoud/progress/course-11/video-Lesson_01-Find_Client/Clients.txt",
+        ios::in); // read Mode
 
     if (MyFile.is_open()) {
 
@@ -67,7 +69,9 @@ private:
   static void _SaveCleintsDataToFile(vector<clsBankClient> vClients) {
 
     fstream MyFile;
-    MyFile.open("Clients.txt", ios::out); // overwrite
+    MyFile.open(
+        "abohadhoud/progress/course-11/video-Lesson_01-Find_Client/Clients.txt",
+        ios::out); // overwrite
 
     string DataLine;
 
@@ -98,7 +102,9 @@ private:
 
   void _AddDataLineToFile(string stDataLine) {
     fstream MyFile;
-    MyFile.open("Clients.txt", ios::out | ios::app);
+    MyFile.open(
+        "abohadhoud/progress/course-11/video-Lesson_01-Find_Client/Clients.txt",
+        ios::out | ios::app);
 
     if (MyFile.is_open()) {
 
@@ -159,7 +165,9 @@ public:
   static clsBankClient Find(string AccountNumber) {
 
     fstream MyFile;
-    MyFile.open("Clients.txt", ios::in); // read Mode
+    MyFile.open(
+        "abohadhoud/progress/course-11/video-Lesson_01-Find_Client/Clients.txt",
+        ios::in); // read Mode
 
     if (MyFile.is_open()) {
       string Line;
@@ -180,7 +188,9 @@ public:
   static clsBankClient Find(string AccountNumber, string PinCode) {
 
     fstream MyFile;
-    MyFile.open("Clients.txt", ios::in); // read Mode
+    MyFile.open(
+        "abohadhoud/progress/course-11/video-Lesson_01-Find_Client/Clients.txt",
+        ios::in); // read Mode
 
     if (MyFile.is_open()) {
       string Line;

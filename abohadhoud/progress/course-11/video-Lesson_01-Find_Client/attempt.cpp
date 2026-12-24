@@ -1,4 +1,4 @@
-#include "../../../lib/clsBankClient.h"
+#include "solution.h"
 #include <iostream>
 
 int main()
