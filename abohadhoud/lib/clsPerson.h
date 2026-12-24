@@ -1,83 +1,63 @@
-
 #pragma once
-#include <iomanip>
 #include <iostream>
 #include <string>
-/*
-
-
-
-
-
-
-
-*/
 using namespace std;
 
 class clsPerson {
+
 private:
-  short _ID;
   string _FirstName;
   string _LastName;
   string _Email;
-  string _PhoneNm;
-  bool _SendEmailLogic() { return true; }
-  bool _SendSMSLogic() { return true; }
+  string _Phone;
 
 public:
-  clsPerson(short ID, string FirstName, string LastName, string Email,
-            string PhoneNm) {
-    _ID = ID;
+  clsPerson(string FirstName, string LastName, string Email, string Phone) {
+
     _FirstName = FirstName;
     _LastName = LastName;
     _Email = Email;
-    _PhoneNm = PhoneNm;
+    _Phone = Phone;
   }
-  short GetID() { return _ID; }
+
+  // Property Set
+  void SetFirstName(string FirstName) { _FirstName = FirstName; }
+
+  // Property Get
   string GetFirstName() { return _FirstName; }
+  __declspec(property(get = GetFirstName, put = SetFirstName)) string FirstName;
+
+  // Property Set
+  void SetLastName(string LastName) { _LastName = LastName; }
+
+  // Property Get
   string GetLastName() { return _LastName; }
+  __declspec(property(get = GetLastName, put = SetLastName)) string LastName;
+
+  // Property Set
+  void SetEmail(string Email) { _Email = Email; }
+
+  // Property Get
   string GetEmail() { return _Email; }
-  string GetPhoneNm() { return _PhoneNm; }
+  __declspec(property(get = GetEmail, put = SetEmail)) string Email;
 
-  void SetFirstName(string Text) { _FirstName = Text; }
-  void SetLastName(string Text) { _LastName = Text; }
-  void SetEmail(string Text) { _Email = Text; }
-  void SetPhoneNm(string Text) { _PhoneNm = Text; }
+  // Property Set
+  void SetPhone(string Phone) { _Phone = Phone; }
+
+  // Property Get
+  string GetPhone() { return _Phone; }
+  __declspec(property(get = GetPhone, put = SetPhone)) string Phone;
+
   string FullName() { return _FirstName + " " + _LastName; }
+
   void Print() {
-    cout << "Info :" << endl;
-    cout << "_________________________________" << endl;
-
-    cout << left << setw(12) << "ID" << ": " << _ID << endl;
-    cout << left << setw(12) << "FirstName" << ": " << _FirstName << endl;
-    cout << left << setw(12) << "LastName" << ": " << _LastName << endl;
-    cout << left << setw(12) << "Full Name" << ": " << FullName() << endl;
-
-    cout << left << setw(12) << "Email" << ": " << _Email << endl;
-    cout << left << setw(12) << "PhoneNm" << ": " << _PhoneNm << endl;
-
-    cout << "_________________________________" << endl;
-  }
-  void SendEmail(string Subject, string MsgBody) {
-    if (_SendEmailLogic()) {
-
-      cout << "The Following Message sent successfully To Email : "
-           << GetEmail() << endl;
-      cout << "Subject : " << Subject << endl;
-      cout << "Message : " << MsgBody << endl;
-    } else {
-      cout << "Faild To Send This Message " << endl;
-    }
-  }
-  void SendSMS(string MsgBody) {
-    if (_SendSMSLogic()) {
-
-      cout << "The Following Message sent successfully To Phone Number : "
-           << GetPhoneNm() << endl;
-
-      cout << "Message : " << MsgBody << endl;
-    } else {
-      cout << "Faild To Send This Message " << endl;
-    }
+    cout << "\nInfo:";
+    cout << "\n___________________";
+    cout << "\nFirstName: " << _FirstName;
+    cout << "\nLastName : " << _LastName;
+    cout << "\nFull Name: " << FullName();
+    cout << "\nEmail    : " << _Email;
+    cout << "\nPhone    : " << _Phone;
+    cout << "\n___________________\n";
   }
 };
