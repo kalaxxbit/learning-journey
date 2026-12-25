@@ -88,6 +88,34 @@ public:
     return Number;
   }
 
+  static float
+  ReadFloatNumber(string ErrorMessage = "Invaild Number Enter Again: ") {
+
+    float Number = 0;
+    //  cout << "Please Enter a Number: ";
+    // cin >> Number;
+    while (!(cin >> Number)) {
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << ErrorMessage;
+    }
+    return Number;
+  }
+
+  static float ReadFloatNumberBetween(
+      float From, float To,
+      string ErrorMessage = "Number is not within range , enter again: ") {
+
+    float Number = ReadIntNumber();
+
+    while (!IsNumberBetween(Number, From, To)) {
+      cout << ErrorMessage;
+      Number = ReadIntNumber();
+    }
+
+    return Number;
+  }
+
   static bool IsValideDate(clsDate Date) { return clsDate::IsValidDate(Date); }
 
   static string ReadString() {
